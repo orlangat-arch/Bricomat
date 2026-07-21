@@ -1,0 +1,46 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-CA
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transformer le fichier à partir de Ventes'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transformer le fichier à partir de Ventes\Requêtes d''assistance'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["FaitsVentes","Paramètre1","Transformer l'exemple de fichier","Exemple de fichier","Transformer le fichier","DimClients","DimBanniereMag","DimTypeMag","DimCategProd","DimMagasin","DimProduit","DateRefresh"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table FaitsVentes
+ref table DateTableTemplate_197bcfe4-36d8-4108-a775-72288740a6cb
+ref table DimClients
+ref table LocalDateTable_e601cd5d-6ad4-4949-924f-efb389ee823f
+ref table LocalDateTable_155c900a-9c30-467d-97ee-d20a8327d3b7
+ref table DimBanniereMag
+ref table DimTypeMag
+ref table DimCategProd
+ref table DimMagasin
+ref table DimProduit
+ref table LocalDateTable_2ebe2ef6-f565-4acc-badb-498c092510d8
+ref table LocalDateTable_d6071ae4-b48c-45e8-a47f-0f96c31aef73
+ref table 'Table de mesure'
+ref table DimCalendrier
+ref table LocalDateTable_79bff607-caf3-4935-8931-929a81d1cb49
+ref table DateRefresh
+ref table LocalDateTable_fcd926ed-cf89-4bf9-875c-3fa713fc7fc9
+ref table 'Axe Bridge'
+ref table 'TOPN PANIER'
+
+ref role Canac
+
+ref cultureInfo fr-FR
+

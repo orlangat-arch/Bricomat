@@ -1,0 +1,167 @@
+table DimClients
+	lineageTag: ef2bd5ff-6716-4f2e-abaa-5aa5a8bce3ed
+
+	column ClientID
+		dataType: double
+		lineageTag: ad66f637-5c99-4ef5-a3f5-592d549cbfb9
+		summarizeBy: none
+		sourceColumn: ClientID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nom
+		dataType: string
+		lineageTag: 938966ff-018f-49c1-a306-883c8d231524
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prénom
+		dataType: string
+		lineageTag: 67e247f0-4b8c-4846-8245-7f64339ab4d0
+		summarizeBy: none
+		sourceColumn: Prénom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genre
+		dataType: string
+		lineageTag: f5956b39-2aca-4e71-bee7-7783c242b61e
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: a8309638-7e6d-4412-a181-fb7ac6b987ed
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Statut fidélité'
+		dataType: string
+		lineageTag: 1bd0da87-9b4a-430c-9c68-30716e089d49
+		summarizeBy: none
+		sourceColumn: Statut fidélité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dernier_Achat
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 298553d4-fef5-4342-a5cb-ca39d567e9b0
+		summarizeBy: none
+		sourceColumn: Dernier_Achat
+
+		variation Variation
+			isDefault
+			relationship: e3937728-0bff-46f6-a0c1-cab95c7e8ad0
+			defaultHierarchy: LocalDateTable_e601cd5d-6ad4-4949-924f-efb389ee823f.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Total_Achats
+		dataType: double
+		lineageTag: e8654fa0-984d-4a48-a071-9a49444a8714
+		summarizeBy: sum
+		sourceColumn: Total_Achats
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date_Naissance
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c946a03f-11ed-4b77-b618-bc82c86055d4
+		summarizeBy: none
+		sourceColumn: Date_Naissance
+
+		variation Variation
+			isDefault
+			relationship: c41ba820-902e-4859-b1d4-4252c609db6d
+			defaultHierarchy: LocalDateTable_155c900a-9c30-467d-97ee-d20a8327d3b7.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Lieu_Residence
+		dataType: string
+		lineageTag: d170c219-d040-4ceb-bd5b-a793ca70ff23
+		summarizeBy: none
+		sourceColumn: Lieu_Residence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal_Acquisition
+		dataType: string
+		lineageTag: 5b6b91ea-adb8-4d52-9b22-c256e00e631f
+		summarizeBy: none
+		sourceColumn: Canal_Acquisition
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score_Interne
+		dataType: int64
+		formatString: 0
+		lineageTag: 87ba2938-ffed-4394-b43c-e719fd10481a
+		summarizeBy: sum
+		sourceColumn: Score_Interne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Référence_Interne
+		dataType: string
+		lineageTag: 2a7e7c9c-142c-4913-ac8a-ea02f3a4d35b
+		summarizeBy: none
+		sourceColumn: Référence_Interne
+
+		annotation SummarizationSetBy = Automatic
+
+	column A_Envoyé_Des_Avis
+		dataType: string
+		lineageTag: 5f7ae127-70a5-43f9-845c-e727e18617b7
+		summarizeBy: none
+		sourceColumn: A_Envoyé_Des_Avis
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abonnement_Newsletter
+		dataType: string
+		lineageTag: f27098e5-d26f-430e-822d-676e0a3befc6
+		summarizeBy: none
+		sourceColumn: Abonnement_Newsletter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimClients = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\User\OneDrive\Bureau\Excel, Power BI\Power BI\Bricomat\Dimensions\Clients.csv"),[Delimiter=";", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Client", type text}, {"Nom", type text}, {"Prénom", type text}, {"Genre", type text}, {"Email", type text}, {"Statut_Fidélité", type text}, {"Dernier_Achat", type date}, {"Total_Achats", type text}, {"Date_Naissance", type date}, {"Lieu_Residence", type text}, {"Canal_Acquisition", type text}, {"Score_Interne", Int64.Type}, {"Référence_Interne", type text}, {"A_Envoyé_Des_Avis", type text}, {"Abonnement_Newsletter", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié",{{"ID_Client", "ClientID"}}),
+				    #"Valeur remplacée" = Table.ReplaceValue(#"Colonnes renommées","CA_CLI_","",Replacer.ReplaceText,{"ClientID"}),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Valeur remplacée",{{"ClientID", type number}}),
+				    #"Colonnes renommées1" = Table.RenameColumns(#"Type modifié1",{{"Statut_Fidélité", "Statut fidélité"}}),
+				    #"Valeur remplacée1" = Table.ReplaceValue(#"Colonnes renommées1","","Sans statut",Replacer.ReplaceValue,{"Statut fidélité"}),
+				    #"Valeur remplacée2" = Table.ReplaceValue(#"Valeur remplacée1",".",",",Replacer.ReplaceText,{"Total_Achats"}),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Valeur remplacée2",{{"Total_Achats", type number}}),
+				    #"Lignes filtrées" = Table.SelectRows(#"Type modifié2", each true),
+				    #"Doublons supprimés" = Table.Distinct(#"Lignes filtrées", {"ClientID"})
+				in
+				    #"Doublons supprimés"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

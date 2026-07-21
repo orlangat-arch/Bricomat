@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "69930ccd28d085f1b66f",
+  "position": {
+    "x": 785.7871591908531,
+    "y": 37.150395778364114,
+    "z": 8000,
+    "height": 67.54617414248021,
+    "width": 470.5716798592788,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Jauge de l'impact de la promotion sur la marge brute réel. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontStyle": "italic",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Objectif: 3%",
+                    "textStyle": {
+                      "color": "#36997b"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Alerte si > 5%",
+                    "textStyle": {
+                      "color": "#d64550"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bloc de texte de titre de section pour la jauge d'impact des promotions.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

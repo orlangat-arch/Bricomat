@@ -1,0 +1,301 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "d2c6b9bb83bb86f3d567",
+  "position": {
+    "x": 202.5174825174825,
+    "y": 412.86713286713285,
+    "z": 4000,
+    "height": 270.7692307692308,
+    "width": 1043.9160839160838,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCategProd"
+                    }
+                  },
+                  "Property": "Catégorie"
+                }
+              },
+              "queryRef": "DimCategProd.Catégorie",
+              "nativeQueryRef": "Catégorie",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires N-1"
+                }
+              },
+              "queryRef": "Table de mesure.Chiffre d'affaires N-1",
+              "nativeQueryRef": "Chiffre d'affaires N-1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires"
+                }
+              },
+              "queryRef": "Table de mesure.Chiffre d'affaires",
+              "nativeQueryRef": "Chiffre d'affaires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires vs N-1 %"
+                }
+              },
+              "queryRef": "Table de mesure.Chiffre d'affaires vs N-1 %",
+              "nativeQueryRef": " vs N-1 %",
+              "displayName": " vs N-1 %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires vs N-1 val"
+                }
+              },
+              "queryRef": "Table de mesure.Chiffre d'affaires vs N-1 val",
+              "nativeQueryRef": "vs N-1 val",
+              "displayName": "vs N-1 val"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Nombre de ventes"
+                }
+              },
+              "queryRef": "Table de mesure.Nombre de ventes",
+              "nativeQueryRef": "Nombre de ventes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Nombre de ventes N-1"
+                }
+              },
+              "queryRef": "Table de mesure.Nombre de ventes N-1",
+              "nativeQueryRef": "Nombre de ventes N-1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Marge brute N-1"
+                }
+              },
+              "queryRef": "Table de mesure.Marge brute N-1",
+              "nativeQueryRef": "Marge brute N-1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Marge brute"
+                }
+              },
+              "queryRef": "Table de mesure.Marge brute",
+              "nativeQueryRef": "Marge brute"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Table de mesure"
+                  }
+                },
+                "Property": "Chiffre d'affaires"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": -0.5
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tableau croisé dynamique détaillant, par catégorie de produit, le chiffre d'affaires, la marge brute, le nombre de ventes et leur évolution par rapport à l'année précédente.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

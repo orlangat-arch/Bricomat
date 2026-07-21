@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "9c9864890c8d80ab6787",
+  "position": {
+    "x": 213.896218117854,
+    "y": 321.97009674582233,
+    "z": 9000,
+    "height": 38.27616534740545,
+    "width": 789.1644678979771,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Tableau détaillé par client. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontStyle": "italic"
+                    }
+                  },
+                  {
+                    "value": "(Utiliser le curseur à gauche pour ajuster le classement. Cliquez sur le bouton pour afficher plus de détails.",
+                    "textStyle": {
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bloc de texte de titre de section pour le classement des clients par panier moyen.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

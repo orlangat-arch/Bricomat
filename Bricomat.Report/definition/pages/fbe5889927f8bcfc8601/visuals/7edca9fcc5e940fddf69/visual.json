@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "7edca9fcc5e940fddf69",
+  "position": {
+    "x": 207.14160070360597,
+    "y": 37.150395778364114,
+    "z": 7000,
+    "height": 32.64731750219877,
+    "width": 578.6455584872472,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Impact cout produits et promo sur la marge brute",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bloc de texte de titre de la page Performance client.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

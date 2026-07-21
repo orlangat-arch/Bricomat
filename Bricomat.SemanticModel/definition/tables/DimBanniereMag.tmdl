@@ -1,0 +1,51 @@
+table DimBanniereMag
+	lineageTag: 7eb56809-a680-4ae9-bece-1c28c032d693
+
+	column BanniereID
+		dataType: int64
+		formatString: 0
+		lineageTag: 82700f6a-a277-4094-928d-095e1ecafa40
+		summarizeBy: none
+		sourceColumn: BanniereID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom de la bannere'
+		dataType: string
+		lineageTag: cc1f9260-7f0a-4f80-903d-34b3a84853aa
+		summarizeBy: none
+		sourceColumn: Nom de la bannere
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Noms filiales Viareport'
+		dataType: string
+		lineageTag: e24f4bcf-5a5e-45eb-a1d3-9c05158737e0
+		summarizeBy: none
+		sourceColumn: Noms filiales Viareport
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'POSITION GEO'
+		dataType: string
+		lineageTag: aa35bd5d-f32e-4c98-9a6e-5ec39387f0d9
+		summarizeBy: none
+		sourceColumn: POSITION GEO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimBanniereMag = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\User\OneDrive\Bureau\Excel, Power BI\Power BI\Bricomat\Dimensions\DimBanniere.xlsx"), null, true),
+				    DimBannière_Table = Source{[Item="DimBannière",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(DimBannière_Table,{{"Numéro de la bannière", Int64.Type}, {"Nom de la bannière", type text}, {"Noms filiales Viareport", type text}, {"POSITION GEO", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié",{{"Numéro de la bannière", "BanniereID"}, {"Nom de la bannière", "Nom de la bannere"}})
+				in
+				    #"Colonnes renommées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

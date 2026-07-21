@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "b58ac9fa49d4650975b7",
+  "position": {
+    "x": 213.896218117854,
+    "y": 70.92348284960423,
+    "z": 5000,
+    "height": 251.0466138962181,
+    "width": 593.2805628847846,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "SimpleWaterfall",
+    "query": {
+      "queryState": {
+        "measure": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Chiffre d'affaires"
+                }
+              },
+              "queryRef": "Table de mesure.Chiffre d'affaires",
+              "nativeQueryRef": "Chiffre d'affaires"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Cout Bridge"
+                }
+              },
+              "queryRef": "Table de mesure.Cout Bridge",
+              "nativeQueryRef": "Cout Produits",
+              "displayName": "Cout Produits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Impact Promo"
+                }
+              },
+              "queryRef": "Table de mesure.Impact Promo",
+              "nativeQueryRef": "Impact Promo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table de mesure"
+                    }
+                  },
+                  "Property": "Marge brute reel"
+                }
+              },
+              "queryRef": "Table de mesure.Marge brute reel",
+              "nativeQueryRef": "Marge brute reel"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Table de mesure"
+                  }
+                },
+                "Property": "Chiffre d'affaires"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "definePillars": [
+        {
+          "properties": {
+            "pillars": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Table de mesure.Chiffre d'affaires"
+          }
+        },
+        {
+          "properties": {
+            "pillars": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Table de mesure.Marge brute reel"
+          }
+        }
+      ],
+      "LabelsFormatting": [
+        {
+          "properties": {
+            "valueFormat": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
+                }
+              }
+            },
+            "decimalPlaces": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Graphique en cascade décomposant la marge brute réelle à partir du chiffre d'affaires, en passant par les coûts d'achat et l'impact des promotions.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

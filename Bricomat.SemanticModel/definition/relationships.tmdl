@@ -1,0 +1,58 @@
+relationship e3937728-0bff-46f6-a0c1-cab95c7e8ad0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimClients.Dernier_Achat
+	toColumn: LocalDateTable_e601cd5d-6ad4-4949-924f-efb389ee823f.Date
+
+relationship c41ba820-902e-4859-b1d4-4252c609db6d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimClients.Date_Naissance
+	toColumn: LocalDateTable_155c900a-9c30-467d-97ee-d20a8327d3b7.Date
+
+relationship fb55297b-f097-4a47-b56a-2f9b3d93faa1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMagasin.'Date d''ouverture'
+	toColumn: LocalDateTable_2ebe2ef6-f565-4acc-badb-498c092510d8.Date
+
+relationship 98586187-26a6-40eb-a7bf-b18c00ab13af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMagasin.'Renouvellement du bail'
+	toColumn: LocalDateTable_d6071ae4-b48c-45e8-a47f-0f96c31aef73.Date
+
+relationship AutoDetected_86eab9b1-b532-4b16-983c-a74ffb9795d4
+	fromColumn: FaitsVentes.ProduitID
+	toColumn: DimProduit.ProduitID
+
+relationship AutoDetected_c313967c-2bd9-460a-9aea-3a4bbb55f87f
+	fromColumn: DimMagasin.BanniereID
+	toColumn: DimBanniereMag.BanniereID
+
+relationship AutoDetected_ed854dae-b76f-485d-b83a-508551f883f8
+	fromColumn: DimMagasin.TypeID
+	toColumn: DimTypeMag.TypeID
+
+relationship AutoDetected_e4f137f6-4222-431a-88a0-4448539e7a57
+	fromColumn: DimProduit.CategorieID
+	toColumn: DimCategProd.CategorieID
+
+relationship 6cf41096-351f-a6a9-7969-fe094c66a97d
+	fromColumn: FaitsVentes.MagasinID
+	toColumn: DimMagasin.MagasinID
+
+relationship 7d72ac9c-c185-39fe-0c1e-4c301f7bc122
+	fromColumn: FaitsVentes.ClientID
+	toColumn: DimClients.ClientID
+
+relationship 486a2a68-b9f9-43a9-9bdd-17c9f25c6aad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimCalendrier.Date
+	toColumn: LocalDateTable_79bff607-caf3-4935-8931-929a81d1cb49.Date
+
+relationship 5d3597bb-943c-fa7c-911b-d62644b568fe
+	fromColumn: FaitsVentes.Date
+	toColumn: DimCalendrier.Date
+
+relationship 44d54939-285f-4543-bfa3-fbf801569c4e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateRefresh.DateRefresh
+	toColumn: LocalDateTable_fcd926ed-cf89-4bf9-875c-3fa713fc7fc9.Date
+

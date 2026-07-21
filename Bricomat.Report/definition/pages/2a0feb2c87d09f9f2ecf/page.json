@@ -1,0 +1,176 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2a0feb2c87d09f9f2ecf",
+  "displayName": "Export",
+  "displayOption": "FitToWidth",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0d2ece52381f47079a8f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Nombre de ventes"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "7644b477ba8d4bb8bd65",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Marge brute"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "a0aad38c4a4245679f23",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Marge brute N-1"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "a64efe9d26e24d7ba5a7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Marge brute N-1"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "83c9d1ea5890a124ee91",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "63e12e7ab155235c826d",
+        "boundFilter": "69d7f11d28444229937d",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Nombre de ventes"
+          }
+        }
+      },
+      {
+        "name": "441b6952dd8317d7d33d",
+        "boundFilter": "6d81a5d7d600087b051c",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Marge brute"
+          }
+        }
+      },
+      {
+        "name": "268ef3d0b34e0b2fd949",
+        "boundFilter": "97b3e33fad22677dfbb5",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Marge brute N-1"
+          }
+        }
+      },
+      {
+        "name": "2a592a1d92024125a008",
+        "boundFilter": "fefdedac4d0de57f6e57",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Table de mesure"
+              }
+            },
+            "Property": "Marge brute N-1"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fonddcranpage.svg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "Fonddcranpage2294958140751726.svg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

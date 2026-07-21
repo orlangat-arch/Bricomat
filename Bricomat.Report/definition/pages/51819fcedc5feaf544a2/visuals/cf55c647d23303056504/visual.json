@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "cf55c647d23303056504",
+  "position": {
+    "x": 203.76429199648197,
+    "y": 209.39313984168865,
+    "z": 14000,
+    "height": 46.15655233069481,
+    "width": 1043.5883905013193,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cartographie des magasins par zone géographique (Taille des bulles = Chiffres d'affaires)",
+                    "textStyle": {
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bloc de texte de titre de section pour la carte géographique des magasins.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

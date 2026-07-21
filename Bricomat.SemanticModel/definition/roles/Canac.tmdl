@@ -1,0 +1,7 @@
+role Canac
+	modelPermission: read
+
+	tablePermission DimMagasin = [Nom du magasin] == "Canac"
+
+	annotation PBI_Id = 28047c9e846447a0b8dfd371b344661b
+

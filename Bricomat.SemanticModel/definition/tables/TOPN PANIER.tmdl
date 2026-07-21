@@ -1,0 +1,27 @@
+table 'TOPN PANIER'
+	lineageTag: dd4d886e-d820-4934-839b-fe4cf0ca158d
+
+	/// Retourne la valeur sélectionnée dans le segment 'TOPN PANIER' (de 1 à 20). Si aucune valeur n'est sélectionnée, retourne 10 par défaut. Utilisée pour filtrer dynamiquement le classement des clients par panier moyen.
+	measure 'Valeur TOPN PANIER' = SELECTEDVALUE('TOPN PANIER'[TOPN PANIER], 10)
+		formatString: 0
+		lineageTag: e2aac61e-eca7-4ddf-836d-25e1ba4f186a
+
+	column 'TOPN PANIER'
+		formatString: 0
+		lineageTag: 6064bf30-8f37-4364-9096-6d76248a00b6
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'TOPN PANIER' = calculated
+		mode: import
+		source = GENERATESERIES(1, 20, 1)
+
+	annotation PBI_Id = 52eb943035f2443fba079665d6739907
+

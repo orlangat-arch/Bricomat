@@ -1,0 +1,49 @@
+table 'Axe Bridge'
+	lineageTag: 581a5875-062f-42bd-828d-41d57d489ef7
+
+	column 'Axe Bridge'
+		lineageTag: 4fa3413f-ae18-4036-ad07-7ced198df205
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Axe Bridge Commande'
+
+		relatedColumnDetails
+			groupByColumn: 'Axe Bridge Champs'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Axe Bridge Champs'
+		isHidden
+		lineageTag: a0034434-8e3b-4ea0-9e81-9c1cfeff1ff4
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Axe Bridge Commande'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Axe Bridge Commande'
+		isHidden
+		formatString: 0
+		lineageTag: c5c049c3-7878-4fc0-853b-19859703ce4b
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Axe Bridge' = calculated
+		mode: import
+		source =
+				{
+				    ("Nom de la bannere", NAMEOF('DimBanniereMag'[Nom de la bannere]), 0),
+				    ("Catégorie", NAMEOF('DimCategProd'[Catégorie]), 1),
+				    ("Type", NAMEOF('DimTypeMag'[Type]), 2)
+				}
+
+	annotation PBI_Id = 7ba228f918a244ac94fd24c63b8f0355
+

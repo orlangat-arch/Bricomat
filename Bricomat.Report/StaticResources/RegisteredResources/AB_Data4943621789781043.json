@@ -1,0 +1,38 @@
+{
+  "name": "AB_Data4943621789781043.json",
+  "dataColors": [
+    "#0A2221",
+    "#1F695B",
+    "#36997B",
+    "#73F5B6",
+    "#999999",
+    "#F2F2F2",
+    "#CCCCCC",
+    "#D64550"
+  ],
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "transparency": 100
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 100
+          }
+        ]
+      }
+    }
+  }
+}

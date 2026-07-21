@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "131643d658b6b0fe6566",
+  "position": {
+    "x": 207.14160070360597,
+    "y": 40.52770448548812,
+    "z": 0,
+    "height": 46.15655233069481,
+    "width": 1039.085312225154,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Saisonnalité des ventes par mois ou par jour ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontStyle": "italic",
+                      "fontSize": "12pt"
+                    }
+                  },
+                  {
+                    "value": "(Vision nombre de ventes et chiffre d'affaires). ",
+                    "textStyle": {
+                      "fontStyle": "italic",
+                      "fontSize": "12pt"
+                    }
+                  },
+                  {
+                    "value": "Cliquez sur les flèches pour zoomer à la maille journalière.",
+                    "textStyle": {
+                      "fontStyle": "italic",
+                      "fontSize": "10.5pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bloc de texte de titre de la page Performance magasin.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

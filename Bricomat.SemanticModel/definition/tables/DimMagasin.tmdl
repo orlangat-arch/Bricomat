@@ -1,0 +1,172 @@
+table DimMagasin
+	lineageTag: e6fbe9a8-e902-4739-acbd-ddab36927f78
+
+	column MagasinID
+		dataType: int64
+		formatString: 0
+		lineageTag: 97ed50c9-1d79-4d07-86ba-c22456174b84
+		summarizeBy: none
+		sourceColumn: MagasinID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom du magasin'
+		dataType: string
+		lineageTag: 09acd485-d3bd-4588-b179-a1c758260bdd
+		summarizeBy: none
+		sourceColumn: Nom du magasin
+
+		annotation SummarizationSetBy = Automatic
+
+	column BanniereID
+		dataType: int64
+		formatString: 0
+		lineageTag: a070d112-ecee-4f27-bd35-eb0b822c0aa8
+		summarizeBy: none
+		sourceColumn: BanniereID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6414356e-3bdb-4a56-9098-c3ca6c1105e5
+		summarizeBy: none
+		sourceColumn: TypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: 5fb1f257-9bf2-429c-b18b-8b1249312e27
+		summarizeBy: none
+		sourceColumn: Ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code postal'
+		dataType: string
+		lineageTag: 76c1c011-1f6f-4392-bf7a-116334f74471
+		summarizeBy: none
+		sourceColumn: Code postal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: b7699cd8-e47c-48c2-b98c-e9ef36268dd7
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date d''ouverture'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9dc2d83f-0cad-425b-8af3-c6fc6861c01e
+		summarizeBy: none
+		sourceColumn: Date d'ouverture
+
+		variation Variation
+			isDefault
+			relationship: fb55297b-f097-4a47-b56a-2f9b3d93faa1
+			defaultHierarchy: LocalDateTable_2ebe2ef6-f565-4acc-badb-498c092510d8.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date de fermeture'
+		dataType: string
+		lineageTag: 306f2477-ab75-4f7d-be78-72c6c379472c
+		summarizeBy: none
+		sourceColumn: Date de fermeture
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pieds carrés'
+		dataType: int64
+		formatString: 0
+		lineageTag: bd8c181f-3a82-44dd-a2ee-020fc0bdf979
+		summarizeBy: sum
+		sourceColumn: Pieds carrés
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Renouvellement du bail'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4242d362-50ba-4d50-9b41-ee6b302a018f
+		summarizeBy: none
+		sourceColumn: Renouvellement du bail
+
+		variation Variation
+			isDefault
+			relationship: 98586187-26a6-40eb-a7bf-b18c00ab13af
+			defaultHierarchy: LocalDateTable_d6071ae4-b48c-45e8-a47f-0f96c31aef73.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Latitude
+		dataType: double
+		lineageTag: 7869f35c-b7e8-42e0-8131-e9854f4be58c
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: 29627ac4-836f-4236-a026-c53ab712568a
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Taille magasin'
+		dataType: string
+		lineageTag: 652d09d3-e8f4-4cff-b9b2-67e07f04e8c5
+		summarizeBy: none
+		sourceColumn: Taille magasin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Identifiant magasin'
+		dataType: string
+		lineageTag: fa63ef09-3676-4f9f-9aa8-2b428e6dbd44
+		summarizeBy: none
+		sourceColumn: Identifiant magasin
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMagasin = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\User\OneDrive\Bureau\Excel, Power BI\Power BI\Bricomat\Dimensions\DimMagasin.xlsx"), null, true),
+				    DimMagasin_Sheet = Source{[Item="DimMagasin",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(DimMagasin_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Ce fichier présente les informations du magasin", type any}, {"Column2", type text}, {"Column3", type any}, {"Column4", type any}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type any}, {"Column9", type text}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}}),
+				    #"Lignes filtrées" = Table.SelectRows(#"Type modifié", each ([Ce fichier présente les informations du magasin] <> null)),
+				    #"En-têtes promus1" = Table.PromoteHeaders(#"Lignes filtrées", [PromoteAllScalars=true]),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"En-têtes promus1",{{"Num mag", Int64.Type}, {"Nom du magasin", type text}, {"Num bannière", Int64.Type}, {"Num canal", Int64.Type}, {"Ville", type text}, {"Code postal", type text}, {"Province", type text}, {"Date d'ouverture", type date}, {"Date de fermeture", type text}, {"Pieds carrés", Int64.Type}, {"Renouvellement du bail", type date}, {"Latitude", type number}, {"Longitude", type number}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié1",{{"Num mag", "MagasinID"}, {"Num bannière", "BanniereID"}, {"Num canal", "TypeID"}}),
+				    #"Doublons supprimés" = Table.Distinct(#"Colonnes renommées", {"MagasinID"}),
+				    #"Colonne conditionnelle ajoutée" = Table.AddColumn(#"Doublons supprimés", "Taille magasin", each if [Pieds carrés] < 3000 then "Magasin petit" else if [Pieds carrés] < 4200 then "Magasin moyen" else "Magasin grand"),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Colonne conditionnelle ajoutée",{{"Taille magasin", type text}}),
+				    #"Colonne fusionnée insérée" = Table.AddColumn(#"Type modifié2", "Identifiant magasin", each Text.Combine({Text.From([MagasinID], "fr-CA"), [Nom du magasin]}, " - "), type text)
+				in
+				    #"Colonne fusionnée insérée"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Bricomat"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d82d7859-38c2-4598-bdfd-5def01929ec0"
+  }
+}

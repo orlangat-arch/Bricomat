@@ -1,0 +1,45 @@
+expression Paramètre1 = #"Exemple de fichier" meta [IsParameterQuery=true, BinaryIdentifier=#"Exemple de fichier", Type="Binary", IsParameterQueryRequired=true]
+	lineageTag: 2c1c926e-17e1-4572-9460-3a49fd4f1f5f
+	queryGroup: 'Transformer le fichier à partir de Ventes\Requêtes d''assistance'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformer l''exemple de fichier' =
+		let
+		    Source = Excel.Workbook(Paramètre1, null, true),
+		    feuille1_Sheet = Source{[Item="feuille1",Kind="Sheet"]}[Data],
+		    #"En-têtes promus" = Table.PromoteHeaders(feuille1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"En-têtes promus"
+	lineageTag: 67c41c2f-4f2d-49e3-a11c-11b3cb917bed
+	queryGroup: 'Transformer le fichier à partir de Ventes'
+
+	annotation PBI_ResultType = Table
+
+expression 'Exemple de fichier' =
+		let
+		    Source = Folder.Files("C:\Users\User\OneDrive\Bureau\Excel, Power BI\Power BI\Bricomat\Ventes"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: abbdb3ec-559b-4658-b997-31dbc1d955de
+	queryGroup: 'Transformer le fichier à partir de Ventes\Requêtes d''assistance'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transformer le fichier' =
+		let
+		    Source = (Paramètre1 as binary) => let
+		    Source = Excel.Workbook(Paramètre1, null, true),
+		    feuille1_Sheet = Source{[Item="feuille1",Kind="Sheet"]}[Data],
+		    #"En-têtes promus" = Table.PromoteHeaders(feuille1_Sheet, [PromoteAllScalars=true])
+		in
+		    #"En-têtes promus"
+		in
+		    Source
+	mAttributes: [ FunctionQueryBinding = "{""exemplarFormulaName"":""Transformer l\u0027exemple de fichier""}" ]
+	lineageTag: 2cb8f133-bc36-4553-bce7-9616acd2f9e8
+	queryGroup: 'Transformer le fichier à partir de Ventes\Requêtes d''assistance'
+
+	annotation PBI_ResultType = Function
+

@@ -1,0 +1,190 @@
+table 'Table de mesure'
+	lineageTag: c2a14ee1-ccb8-46ad-9b82-b27f216ade8a
+
+	/// Chiffre d'affaires brut calculé en multipliant les unités vendues par le prix de vente de chaque produit (hors rabais).
+	measure 'Chiffre d''affaires' = SUMX(FaitsVentes,FaitsVentes[Unités vendues]*RELATED(DimProduit[Prix_vente]))
+		formatString: #,0.00
+		lineageTag: 514c8f5a-e88a-4e61-88f1-afdfa046fcf9
+
+	/// Coût total d'achat des produits vendus, calculé en multipliant les unités vendues par le prix d'achat de chaque produit.
+	measure Couts = SUMX(FaitsVentes,FaitsVentes[Unités vendues]*RELATED(DimProduit[Prix_achat]))
+		lineageTag: 5349e9ac-63dc-443a-9261-4e95b796d164
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Marge brute obtenue en soustrayant les coûts d'achat du chiffre d'affaires brut (CA - Coûts).
+	measure 'Marge brute' = [Chiffre d'affaires]-[Couts]
+		lineageTag: 8027b470-62a0-45a7-b5a0-478704f28e05
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Nombre total de transactions (lignes) enregistrées dans la table FaitsVentes.
+	measure 'Nombre de ventes' = COUNTROWS(FaitsVentes)
+		formatString: #,0
+		lineageTag: d630b226-6589-45e7-b341-1f3d48177f58
+
+	/// Chiffre d'affaires de la même période de l'année précédente, calculé via SAMEPERIODLASTYEAR sur DimCalendrier.
+	measure 'Chiffre d''affaires N-1' = CALCULATE([Chiffre d'affaires],SAMEPERIODLASTYEAR(DimCalendrier[Date]))
+		lineageTag: 2ab3bc85-9c6e-49c9-8807-53ce449c3204
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Marge brute de la même période de l'année précédente, calculée via SAMEPERIODLASTYEAR sur DimCalendrier.
+	measure 'Marge brute N-1' = CALCULATE([Marge brute],SAMEPERIODLASTYEAR(DimCalendrier[Date]))
+		lineageTag: 0719cc97-992c-4257-a8e7-e10c6af9ff7b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Coûts d'achat de la même période de l'année précédente, calculés via SAMEPERIODLASTYEAR sur DimCalendrier.
+	measure 'Couts N-1' = CALCULATE([Couts],SAMEPERIODLASTYEAR(DimCalendrier[Date]))
+		lineageTag: b4c9fd32-3e17-4b2c-881a-933dfef9f3dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Nombre de transactions de la même période de l'année précédente, calculé via SAMEPERIODLASTYEAR sur DimCalendrier.
+	measure 'Nombre de ventes N-1' = CALCULATE([Nombre de ventes],SAMEPERIODLASTYEAR(DimCalendrier[Date]))
+		formatString: 0
+		lineageTag: 269482ec-77ab-4dc7-b335-986f27b49609
+
+	/// Écart en valeur absolue du chiffre d'affaires entre la période sélectionnée et la même période de l'année précédente (CA - CA N-1).
+	measure 'Chiffre d''affaires vs N-1 val' = [Chiffre d'affaires]-[Chiffre d'affaires N-1]
+		lineageTag: 8233790e-c0f5-44f1-9d43-596538d48f75
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Évolution en pourcentage du chiffre d'affaires par rapport à la même période de l'année précédente ((CA / CA N-1) - 1).
+	measure 'Chiffre d''affaires vs N-1 %' = DIVIDE([Chiffre d'affaires]-[Chiffre d'affaires N-1],[Chiffre d'affaires N-1])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 2d6e4256-4c4e-469d-88a0-c0d365de1a8a
+
+	/// Évolution en pourcentage des coûts d'achat par rapport à la même période de l'année précédente ((Coûts / Coûts N-1) - 1).
+	measure 'Couts vs N-1 %' = DIVIDE([Couts]-[Couts N-1],[Couts N-1])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 729db2ff-3953-4b54-ba0d-057ae7c502fa
+
+	/// Écart en valeur absolue des coûts d'achat entre la période sélectionnée et la même période de l'année précédente (Coûts - Coûts N-1).
+	measure 'Couts vs N-1 val' = ([Couts]-[Couts N-1])
+		lineageTag: 33be2098-3ed3-4a3c-b973-9409ee1fc3a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Écart en valeur absolue de la marge brute entre la période sélectionnée et la même période de l'année précédente (Marge brute - Marge brute N-1).
+	measure 'Marge brute vs N-1 val' = ([Marge brute]-[Marge brute N-1])
+		lineageTag: 8ff84b85-87ed-4b6d-b702-7e9561878c98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Évolution en pourcentage de la marge brute par rapport à la même période de l'année précédente ((Marge brute / Marge brute N-1) - 1).
+	measure 'Marge brute vs N-1 %' = DIVIDE([Marge brute]-[Marge brute N-1],[Marge brute N-1])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: ac227edd-a4a4-4554-9e5f-73a479dbffdb
+
+	/// Écart en valeur absolue du nombre de transactions entre la période sélectionnée et la même période de l'année précédente.
+	measure 'Nombre de ventes vs N-1 val' = ([Nombre de ventes]-[Nombre de ventes N-1])
+		formatString: 0
+		lineageTag: 28ef45b8-5884-4fcd-a169-8698002a3fc4
+
+	/// Évolution en pourcentage du nombre de transactions par rapport à la même période de l'année précédente ((Nb ventes / Nb ventes N-1) - 1).
+	measure 'Nombre de ventes vs N-1 %' = DIVIDE([Nombre de ventes]-[Nombre de ventes N-1],[Nombre de ventes N-1])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 28ee172c-6e89-4baf-8fe3-65f957124adc
+
+	/// Taux de marge brute exprimé en pourcentage du chiffre d'affaires brut (Marge brute / CA).
+	measure 'Marge brute %' = DIVIDE([Marge brute],[Chiffre d'affaires])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: d18ffa48-d7f4-46c2-9653-bec15489f449
+
+	/// Retourne le libellé de l'axe sélectionné dans le graphique Bridge : 'Bannière' (0), 'Catégorie' (1) ou 'Type' (2), selon le paramètre 'Axe Bridge Commande'.
+	measure 'Nom axe Bridge' = ```
+			
+			
+			VAR _select_axe = SELECTEDVALUE('Axe Bridge'[Axe Bridge Commande])
+			
+			RETURN
+			
+			SWITCH(_select_axe,
+			0, "Bannière",
+			1, "Catégorie",
+			2, "Type")
+			
+			
+			```
+		lineageTag: df8d6f4f-6fe8-4157-9c50-3b8c903e8105
+
+	/// Valeur moyenne par transaction, calculée en divisant le chiffre d'affaires par le nombre de ventes (CA / Nb ventes).
+	measure 'Panier moyen' = DIVIDE([Chiffre d'affaires],[Nombre de ventes])
+		lineageTag: cfbff894-06f0-47f7-8487-c06d07e45e54
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Classement des clients par panier moyen décroissant. Retourne le rang du client s'il fait partie du Top N sélectionné via le paramètre 'TOPN PANIER', sinon retourne 0.
+	measure 'Classement client' = ```
+			
+			 
+			 VAR _selectorcursor = SELECTEDVALUE('TOPN PANIER'[TOPN PANIER])
+			
+			 VAR _classement = RANKX(ALL(DimClients[Email]),[Panier moyen], ,DESC,Dense)
+			 
+			 RETURN IF(_classement <= _selectorcursor,_classement,0)
+			```
+		formatString: 0
+		lineageTag: 2994bab0-638b-4a9b-89b8-fb40551ae793
+
+	/// Chiffre d'affaires net après application des rabais promotionnels (Unités vendues × Prix vente × (1 - Rabais %)).
+	measure 'Chiffre d''affaires reel' = SUMX(FaitsVentes,FaitsVentes[Unités vendues]*RELATED(DimProduit[Prix_vente])*(1-FaitsVentes[Rabais en %]))
+		lineageTag: b4b668f7-1aec-4ad9-b7b2-f91ecdcc4823
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Marge brute réelle après déduction de l'impact des promotions (CA réel - Coûts).
+	measure 'Marge brute reel' = [Chiffre d'affaires reel]-[Couts]
+		formatString: #,0.00
+		lineageTag: 935a8a81-8ac4-4ee1-ad72-dd1a43146d33
+
+	/// Coûts d'achat exprimés en valeur négative, utilisés pour la construction du graphique en cascade (waterfall / bridge).
+	measure 'Cout Bridge' = -[Couts]
+		formatString: #,0.00
+		lineageTag: 4cd9d93b-968b-4ba1-8644-cd011b01b9a0
+
+	/// Impact financier des promotions sur la marge : différence entre la marge brute réelle (avec rabais) et la marge brute brute (sans rabais).
+	measure 'Impact Promo' = [Marge brute reel]-[Marge brute]
+		formatString: #,0.00
+		lineageTag: c85f00e7-59f7-434f-8ef9-3d156ac19c92
+
+	/// Part négative des promotions sur la marge brute réelle, exprimée en pourcentage (-Impact Promo / Marge brute réelle).
+	measure '% Impact Promo' = DIVIDE(-[Impact Promo],[Marge brute reel])
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: d0b631d8-6d1d-45d1-85be-015215176f74
+
+	/// Indicateur visuel de tendance du CA vs N-1 : flèche haut (▲) si évolution > +5 %, flèche bas (▼) si < -0,5 %, tiret (▬) si stable.
+	measure Flèche_Evolution =
+			
+			
+			VAR Evolution = [Chiffre d'affaires vs N-1 %]
+			
+			RETURN
+			
+			SWITCH(
+			    TRUE(),
+			    Evolution > 0.05, "▲",
+			    Evolution < -0.005, "▼",
+			    "▬")
+		lineageTag: 6d24ffe6-7040-4007-98b1-3db2c5c85990
+
+	column Column
+		formatString: 0
+		lineageTag: 1250be5e-7b51-40e8-9749-d1c9a9893c7d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Table de mesure' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 7f3a3164674e45ffab2c8d87460e615e
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

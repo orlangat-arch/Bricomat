@@ -1,0 +1,37 @@
+table DimCalendrier
+	lineageTag: ee89fce5-3511-4894-a12f-c1eddc9fa21f
+
+	column Date
+		formatString: General Date
+		lineageTag: a90387f2-1dc7-4291-beeb-a8e395060e2c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 486a2a68-b9f9-43a9-9bdd-17c9f25c6aad
+			defaultHierarchy: LocalDateTable_79bff607-caf3-4935-8931-929a81d1cb49.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero du jour' = WEEKDAY(DimCalendrier[Date],2)
+		formatString: 0
+		lineageTag: aff2a58c-44a4-4f51-9249-963ddb33a94d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom du jour' = FORMAT(DimCalendrier[Date],"dddd")
+		lineageTag: d7de97e9-058a-4d38-b072-a76886985b2b
+		summarizeBy: none
+		sortByColumn: 'Numero du jour'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCalendrier = calculated
+		mode: import
+		source = CALENDAR(MIN(FaitsVentes[Date]),MAX(FaitsVentes[Date]))
+
+	annotation PBI_Id = 3b0e86fdf5f743b8a0b92d2dc68d4c6e
+

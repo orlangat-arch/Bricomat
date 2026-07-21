@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "ffa110bd32d6a970e99a",
+  "position": {
+    "x": 640.125,
+    "y": 491.625,
+    "z": 2000,
+    "height": 87.75,
+    "width": 597.375,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "En cas de question, veuillez contacter: "
+                  },
+                  {
+                    "value": "orl.angat@gmail.com",
+                    "textStyle": {},
+                    "url": "mailto:orl.angat@gmail.com"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bloc de texte de titre de la page de garde du rapport Bricomat.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

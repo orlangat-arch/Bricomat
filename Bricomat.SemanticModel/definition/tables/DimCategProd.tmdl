@@ -1,0 +1,44 @@
+table DimCategProd
+	lineageTag: 07ca423f-30e9-4ca3-941d-4cf70bb96f82
+
+	column CategorieID
+		dataType: int64
+		formatString: 0
+		lineageTag: d95c6863-ebf9-495a-8626-13d4a0559476
+		summarizeBy: none
+		sourceColumn: CategorieID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie
+		dataType: string
+		lineageTag: c87af39d-acf8-4d9f-8906-8f0af456d85c
+		summarizeBy: none
+		sourceColumn: Catégorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Code produit Viareport'
+		dataType: string
+		lineageTag: ed17ff8a-cfb7-4301-861e-cce4c6d76948
+		summarizeBy: none
+		sourceColumn: Code produit Viareport
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCategProd = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\User\OneDrive\Bureau\Excel, Power BI\Power BI\Bricomat\Dimensions\DimCategorie.xlsx"), null, true),
+				    DimDept_Table = Source{[Item="DimDept",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(DimDept_Table,{{"Code_Catégorie", Int64.Type}, {"Catégorie", type text}, {"Code produit Viareport", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié",{{"Code_Catégorie", "CategorieID"}}),
+				    #"Doublons supprimés" = Table.Distinct(#"Colonnes renommées", {"CategorieID"})
+				in
+				    #"Doublons supprimés"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+table DimTypeMag
+	lineageTag: a036894d-e50c-46a1-a574-56d38540696a
+
+	column TypeID
+		dataType: int64
+		formatString: 0
+		lineageTag: e7eee570-3877-4915-9634-314ee1862edd
+		summarizeBy: none
+		sourceColumn: TypeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: af8629cb-15f0-4c3a-8c0a-6be3114a0bdf
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTypeMag = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\User\OneDrive\Bureau\Excel, Power BI\Power BI\Bricomat\Dimensions\DimCanalVente.xlsx"), null, true),
+				    DimCanal_Sheet = Source{[Item="DimCanal",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(DimCanal_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Canal ID", Int64.Type}, {"Nom de la catégorie", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié",{{"Nom de la catégorie", "Type"}, {"Canal ID", "TypeID"}})
+				in
+				    #"Colonnes renommées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

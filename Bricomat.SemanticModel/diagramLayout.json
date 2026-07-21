@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 279.60576923076923,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 179,
+            "y": 125
+          },
+          "nodeIndex": "DimMagasin",
+          "nodeLineageTag": "e6fbe9a8-e902-4739-acbd-ddab36927f78",
+          "size": {
+            "height": 300,
+            "width": 160
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 684,
+            "y": 0
+          },
+          "nodeIndex": "DimProduit",
+          "nodeLineageTag": "23fad87f-4835-463b-b36a-56b923d33d51",
+          "size": {
+            "height": 296,
+            "width": 176
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DimTypeMag",
+          "nodeLineageTag": "a036894d-e50c-46a1-a574-56d38540696a",
+          "size": {
+            "height": 145,
+            "width": 145
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 328
+          },
+          "nodeIndex": "DimBanniereMag",
+          "nodeLineageTag": "7eb56809-a680-4ae9-bece-1c28c032d693",
+          "size": {
+            "height": 176,
+            "width": 172
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 772,
+            "y": 382
+          },
+          "nodeIndex": "DimCategProd",
+          "nodeLineageTag": "07ca423f-30e9-4ca3-941d-4cf70bb96f82",
+          "size": {
+            "height": 152,
+            "width": 175
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 347,
+            "y": 13
+          },
+          "nodeIndex": "FaitsVentes",
+          "nodeLineageTag": "0e110462-e496-4208-91c6-47df4a8ec73f",
+          "size": {
+            "height": 211,
+            "width": 145
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 518,
+            "y": 275
+          },
+          "nodeIndex": "DimClients",
+          "nodeLineageTag": "ef2bd5ff-6716-4f2e-abaa-5aa5a8bce3ed",
+          "size": {
+            "height": 300,
+            "width": 182
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 350,
+            "y": 341
+          },
+          "nodeIndex": "DimCalendrier",
+          "nodeLineageTag": "ee89fce5-3511-4894-a12f-c1eddc9fa21f",
+          "size": {
+            "height": 145,
+            "width": 156
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 959,
+            "y": 0
+          },
+          "nodeIndex": "Table de mesure",
+          "nodeLineageTag": "c2a14ee1-ccb8-46ad-9b82-b27f216ade8a",
+          "size": {
+            "height": 568,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1683,
+            "y": 17
+          },
+          "nodeIndex": "Axe Bridge",
+          "nodeLineageTag": "581a5875-062f-42bd-828d-41d57d489ef7",
+          "size": {
+            "height": 447.5,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1953,
+            "y": 19.5
+          },
+          "nodeIndex": "DateRefresh",
+          "nodeLineageTag": "4468ae37-96d0-4fea-8417-ce4da97f70d5",
+          "size": {
+            "height": 319,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2202,
+            "y": 23.5
+          },
+          "nodeIndex": "TOPN PANIER",
+          "nodeLineageTag": "dd4d886e-d820-4934-839b-fe4cf0ca158d",
+          "size": {
+            "height": 472,
+            "width": 234
+          },
+          "zIndex": 12
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 86.908077994428965,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}
